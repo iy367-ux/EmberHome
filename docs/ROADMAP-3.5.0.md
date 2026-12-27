@@ -21,6 +21,19 @@
 4. **Now / Continue watching** — only where a supported app or Android TV integration exposes reliable data; never fabricate viewing progress.
 5. **Quick controls** — shortcuts to selected launcher settings and supported device settings; do not promise unsupported system toggles.
 6. **Favourite apps** — user-selected app shortcuts in a compact widget.
+7. **Streaming & video hub** — a configurable media widget that can show content from YouTube and supported installed TV apps, with source-specific rows and shortcuts.
+
+### Streaming & video hub (YouTube, TizenTube, Parky and CinemaHQ)
+- Let users choose which providers and content rows appear: YouTube, TizenTube, Parky, CinemaHQ, and any future supported provider.
+- Support configurable rows such as Watch Later, playlists, subscriptions/channels, saved items, continue watching, recently added, favourites, and provider home/search — only when the provider exposes that data through a supported interface.
+- YouTube: support public/user-created playlists and channel content where permitted by the official YouTube Data API; allow users to add video links manually to an EmberHome local watch queue.
+- **YouTube Watch Later limitation:** the official YouTube Data API does not allow apps to list Watch Later items. Do not promise a live Watch Later feed through the official API, scrape YouTube pages, or rely on undocumented/private endpoints. Instead, provide a one-press shortcut that opens Watch Later in the installed YouTube app, plus an optional local EmberHome queue that users can populate themselves. If a future supported YouTube interface makes Watch Later available, it can be added as a provider capability.
+- For TizenTube, Parky and CinemaHQ, first detect whether each app is installed and inspect its supported launch intents/deep links or documented integration surface. Show in-widget content only where a stable supported interface exists; otherwise provide reliable app-launch, search or user-configured deep-link shortcuts. Never assume all three apps expose a public content API.
+- Use provider adapters so one provider failing or being uninstalled cannot break the widget or launcher.
+- Every tile should open the matching installed provider when possible; otherwise show a clear unavailable state and offer the app's launch shortcut if available.
+- Allow users to enable/disable providers, choose rows, reorder them, and control thumbnail density and refresh behaviour using the TV remote.
+- No account credentials stored by EmberHome. Any provider sign-in must use the provider's official authorization flow; tokens, if ever required, must be stored securely and be revocable.
+- Do not scrape authenticated pages, capture app screens, or use private APIs. Respect each provider's terms and platform restrictions.
 
 ### Native Android AppWidget support
 - Add optional Android AppWidgetHost support on builds/devices where the platform exposes the required APIs and binding flow.
@@ -83,6 +96,7 @@ Build an EmberHome-owned palette engine inspired by dynamic colour design; do no
 ### 3.5.0 core
 - Widget framework and widget placement model.
 - Built-in clock/date, favourites and quick-settings widgets.
+- Configurable streaming & video hub for YouTube, TizenTube, Parky and CinemaHQ, using supported provider integrations and graceful app-launch fallbacks.
 - Optional weather and agenda widgets with explicit setup.
 - Wallpaper-derived palette engine and six curated palettes.
 - Theme preview and persistent theme settings.
@@ -126,6 +140,8 @@ This split avoids promising native widget support on Fire TV or OEM builds befor
 
 - All primary interactions work with a TV remote; no touch-only setup path.
 - Widgets can be added, configured, moved, removed and restored after restart.
+- Streaming hub providers and rows can be selected independently; unsupported provider data degrades to app-launch shortcuts rather than broken/empty promises.
+- YouTube Watch Later is clearly labelled as an app shortcut/local queue unless a supported official interface becomes available; no scraping or private API dependency.
 - A broken or unavailable widget cannot crash or block the launcher.
 - Weather and calendar are optional and explain their permissions.
 - Palette generation works without Google Play Services and has a manual fallback.
