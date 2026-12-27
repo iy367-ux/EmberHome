@@ -1,0 +1,123 @@
+# EmberHome 3.5.0 — Widgets & Living Themes
+
+**Release direction:** A more personal, information-rich Android TV home screen.
+
+EmberHome 3.5.0 is planned as a feature release centred on two pillars: configurable home-screen widgets and a wallpaper-aware theme system inspired by the principles of Material You / Monet. The implementation must remain TV-first, remote-friendly, lightweight, privacy-respecting, and usable without Google Play Services.
+
+## 1. Home-screen widgets
+
+### Widget experience
+- Add a **Widgets** section to home customization.
+- Let users add, remove, reorder, resize (within supported TV grid/row constraints), and configure widgets using the D-pad and Select/Back keys.
+- Offer compact, standard, and wide TV-friendly placements where the selected layout permits.
+- Provide a widget picker with preview, category, size, and a short permissions/refresh explanation.
+- Persist widget placement and configuration across restarts and launcher style changes.
+- Include a dedicated widget focus state that is clearly visible from sofa distance.
+
+### Built-in widgets (first-party)
+1. **Clock & date** — 12/24-hour format, optional date, configurable size.
+2. **Weather** — optional location, current conditions and high/low; clear offline/unavailable state; refresh interval and cached last result.
+3. **Calendar agenda** — optional calendar permission, upcoming events, privacy-conscious event details toggle.
+4. **Now / Continue watching** — only where a supported app or Android TV integration exposes reliable data; never fabricate viewing progress.
+5. **Quick controls** — shortcuts to selected launcher settings and supported device settings; do not promise unsupported system toggles.
+6. **Favourite apps** — user-selected app shortcuts in a compact widget.
+
+### Native Android AppWidget support
+- Add optional Android AppWidgetHost support on builds/devices where the platform exposes the required APIs and binding flow.
+- Use the system's widget picker/bind permission flow; never silently bind third-party widgets.
+- Treat native widgets as optional enhancements, not a dependency for the launcher.
+- Handle missing providers, provider removal, crashes, stale RemoteViews, unsupported widget sizes, and device-specific limitations.
+- Fire TV and OEM firmware may restrict widget providers or binding. Show a helpful explanation and keep built-in widgets available independently.
+- Keep the main launcher usable if a widget fails. Provide remove/retry actions and isolate refresh work.
+
+### Performance and privacy
+- No continuous polling. Use lifecycle-aware refresh, scheduled work where supported, caching, and sensible minimum refresh intervals.
+- Avoid background location access. Weather location should be user-selected or permission-based, with manual city fallback.
+- Calendar access is opt-in; allow hiding event titles/details.
+- No analytics, ads, or tracking.
+- Widget data should remain local unless a feature explicitly needs a network request (for example weather).
+
+## 2. Monet-inspired living themes
+
+Build an EmberHome-owned palette engine inspired by dynamic colour design; do not copy Google's branding or require Android's Monet APIs.
+
+### Palette sources
+- Extract a restrained palette from the user's selected wallpaper on supported versions (Android 8.1/API 27+ where WallpaperColors is available).
+- On Android 6.0–8.0, use a bundled lightweight colour extraction/fallback path.
+- On Android 11 / Fire OS 8, run EmberHome's own palette generation; do not depend on Android 12 system Monet.
+- Always offer manual colour selection and curated presets.
+- If wallpaper extraction fails, retain the last valid palette and provide a safe default.
+
+### Theme controls
+- **Monet / Wallpaper** — derive the accent and supporting surfaces from the chosen wallpaper.
+- **Ember** — signature warm ember/copper palette.
+- **Sage** — muted botanical green.
+- **Ocean** — calm blue/teal.
+- **Rose** — muted rose and plum.
+- **Graphite** — neutral monochrome.
+- **Custom** — choose an accent and choose whether surfaces follow it.
+
+### Theme behaviour
+- Apply a coherent palette to backgrounds, cards, focus rings, selection states, chips, widget surfaces, settings and overlays.
+- Provide dark, light and system/device-aware modes where supported.
+- Preserve contrast and legibility on televisions viewed at a distance.
+- Focus indication must remain obvious regardless of palette.
+- Include a preview before applying; changing theme must not rearrange or delete the user's home screen.
+- Add an optional wallpaper dim/blur overlay for readability.
+- Keep wallpaper image and theme palette independent so users can use a wallpaper without recolouring the whole interface.
+
+## 3. Additional 3.5.0 improvements
+
+- Unified home customization screen for styles, widgets, app rows, wallpaper and theme.
+- Per-style layout settings without resetting other styles.
+- Reorder and hide home sections.
+- Better D-pad focus restoration after opening settings, app details, widget configuration or returning from another app.
+- Empty, loading, offline and error states for all dynamic content.
+- Better scaling for 720p, 1080p and 4K TVs, overscan-safe margins and different aspect ratios.
+- Respect reduced animation / low-resource mode; keep motion subtle and disableable.
+- More reliable app-change detection and refresh after installing, updating or removing apps.
+- Add a first-run setup that can be skipped and never blocks access to the home screen.
+
+## 4. Proposed release scope
+
+### 3.5.0 core
+- Widget framework and widget placement model.
+- Built-in clock/date, favourites and quick-settings widgets.
+- Optional weather and agenda widgets with explicit setup.
+- Wallpaper-derived palette engine and six curated palettes.
+- Theme preview and persistent theme settings.
+- D-pad navigation, accessibility, error handling and performance pass.
+
+### Follow-up / capability-dependent
+- Third-party native Android AppWidgetHost support after device compatibility testing.
+- Continue-watching integrations only for apps that expose stable supported data.
+- Additional widgets and community theme packs.
+
+This split avoids promising native widget support on Fire TV or OEM builds before it has been tested.
+
+## 5. Compatibility matrix
+
+| Platform | Theme palette | Built-in widgets | Native Android widgets |
+| --- | --- | --- | --- |
+| Android 6.0–8.0 | Curated/manual + fallback extraction | Yes | Test individually; optional |
+| Android 8.1–11 | WallpaperColors extraction + manual | Yes | Optional, device-dependent |
+| Android 12+ | EmberHome palette engine; may optionally follow system colour | Yes | Optional, device-dependent |
+| Fire OS 8 / Android 11 | EmberHome-generated palette; no Android 12 Monet dependency | Yes | Must be verified on device |
+| Android 4.4.4 legacy | No 3.5.0 feature promise | No 3.5.0 feature promise | Not in active scope |
+
+## 6. Acceptance criteria
+
+- All primary interactions work with a TV remote; no touch-only setup path.
+- Widgets can be added, configured, moved, removed and restored after restart.
+- A broken or unavailable widget cannot crash or block the launcher.
+- Weather and calendar are optional and explain their permissions.
+- Palette generation works without Google Play Services and has a manual fallback.
+- Theme changes preserve widget and app placement.
+- Text, icons and focus states remain legible at 720p and 1080p and scale cleanly to 4K.
+- No ads, analytics, tracking, mandatory account, or always-on location access.
+- Memory and CPU usage are measured on a low-memory Android TV device before release.
+- Test on Fire OS 8 / Android 11 and at least one Android TV / Google TV device before calling the release stable.
+
+## 7. Engineering note
+
+The public repository currently stores the active v2.0.0 Android project as a ZIP archive at `source/EmberHome-v2.0.0.zip`; the only directly editable Java project in the repository is the preserved Android 4.4.4 legacy project. The 3.5.0 implementation must be made in the active Android source project, not by adding modern features to the legacy project. Extract and bring the active source into a maintainable source tree before implementing the release.
