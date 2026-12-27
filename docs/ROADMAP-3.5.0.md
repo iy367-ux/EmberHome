@@ -107,6 +107,40 @@ The launcher must have two complete, first-class visual modes, not a dark theme 
 - Ensure the same UI remains usable at 720p, 1080p and 4K, with overscan-safe spacing and remote-first focus navigation.
 - On Android 4.4.4–5.1 maintenance builds, retain the compatible existing appearance; do not expose the new appearance controls unless the implementation is fully supported there.
 
+
+## 2B. Reference direction — native EmberHome interpretation
+
+The supplied launcher feature description is a design/capability reference, not a request to copy its branding or claim its features already exist. EmberHome keeps its own name, identity, architecture and visual language. Use the reference to guide the ambition and interaction quality of the interface.
+
+### App-wide visual system
+- Build a consistent, native Java UI system in the active Android source project. Do not add a Kotlin or AndroidX runtime dependency just to achieve the visual treatment.
+- Treat Liquid Glass as a visual language: layered translucent surfaces, restrained specular edges, soft tonal depth, readable content and strong remote focus. Do not depend on expensive real-time blur; provide lightweight translucent/gradient fallbacks.
+- Preserve the two complementary appearance directions: **Night Scenes** (cinematic wallpaper-led home) and **Classic / Clear Glass** (structured, crisp TV home), each with both **Smoked Glass dark** and **Frosted Light** colour modes where supported.
+- Add a central Appearance Studio for appearance mode, palette, wallpaper, scene/clock treatment, dock geometry and preview. Changes must not reset home layout or user data.
+- Use a shared semantic design-token layer so home, settings, dialogs, widgets, dock and overlays remain visually coherent.
+
+### Home and navigation
+- Explore a resizable multi-row dock with configurable scale and row count, subject to TV safe-area and focus-navigation testing.
+- Add a consistent system-wide applications overlay, a macOS-inspired Applications popup, universal search overlay, recent-apps overlay and glass quick-settings/notifications panel.
+- Make every overlay remote-first: deterministic D-pad focus order, visible focus, Back dismissal, sensible focus restoration, no touch-only gestures.
+- Keep media controls and notification access capability-gated by Android version and device permissions; explain permission requirements and provide graceful unavailable states.
+
+### Dashboard and personalization
+- Build a configurable widget row/dashboard with the agreed first-party widgets and streaming hub. Network-backed modules (weather, news, cinema, sports, prayer times or similar regional content) must be optional, clearly attributed, cached, and disabled or hidden when unavailable. Do not bundle a large set of network integrations as mandatory dependencies.
+- Provide wallpaper modes for single image, user-selected multi-image rotation and folder shuffle where supported. Online/community wallpaper sources must be opt-in, have source/refresh controls, and never silently download large files.
+- Keep foreground depth cutouts and parallax optional, with a static low-resource fallback.
+- Provide per-app icon/name customization only where Android APIs and storage permissions allow it; use the system document picker and never imply arbitrary package replacement.
+
+### Security and system controls
+- Treat app/profile PIN locks as optional local access controls, with clear limitations: they are not a substitute for Android user security or encryption. Avoid storing PINs in plaintext; use a vetted platform-appropriate salted verifier and rate limiting.
+- Do not promise reliable interception of every remote key, notification dismissal, force-stop, RAM cleaning, silent installs, or OEM input switching. These are restricted or device-specific and must be capability-tested with explicit permission explanations.
+- Any ADB/debloating functionality must be a separate, advanced, opt-in tool with secure defaults, a preview of exact package actions, reversible steps where possible, and no one-click destructive cleanup. Never keep network ADB enabled by default.
+- No automatic update installation unless the OS permits it and the user has explicitly enabled the relevant install permission. Prefer notification + user-confirmed system installer.
+- Do not claim a fixed APK size, zero background CPU, or universal 1 GB RAM performance until measured on release builds and real target devices.
+
+### Scope discipline
+- The 3.5.0 release remains anchored on widgets, the streaming hub, theme/palette engine, Appearance Studio, and core TV usability. Larger system-level utilities and integrations are evaluated separately and must not compromise reliability, privacy, security, or the low-resource target.
+
 ## 3. Additional 3.5.0 improvements
 
 - Unified home customization screen for styles, widgets, app rows, wallpaper and theme.
