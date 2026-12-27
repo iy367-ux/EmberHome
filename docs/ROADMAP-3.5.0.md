@@ -79,6 +79,34 @@ Build an EmberHome-owned palette engine inspired by dynamic colour design; do no
 - Add an optional wallpaper dim/blur overlay for readability.
 - Keep wallpaper image and theme palette independent so users can use a wallpaper without recolouring the whole interface.
 
+
+## 2A. App UI direction — Smoked Glass & Frosted Light
+
+The launcher must have two complete, first-class visual modes, not a dark theme plus an unfinished light variant.
+
+### Smoked Glass (dark)
+- Deep warm charcoal / smoked graphite foundations, layered translucent-looking surfaces, restrained warm highlights and soft borders.
+- Cards should separate through tonal layering rather than heavy outlines or bright gradients.
+- Copper/ember is an accent for selected actions and small highlights, never a large saturated wash.
+- Keep wallpapers visible through controlled surface opacity; preserve readability over bright and busy wallpapers.
+
+### Frosted Light (light)
+- Warm ivory / parchment backgrounds, soft stone and oat surfaces, muted charcoal text, gentle shadows and subtle frosted panels.
+- Avoid pure-white full-screen surfaces, cold blue-grey, hard black dividers and excessive outlines.
+- Use the same layout, spacing, typography, card geometry and focus hierarchy as Smoked Glass. Only semantic colour tokens change.
+- Focus rings and selected states must remain highly visible at sofa distance, including on bright wallpapers.
+
+### Mode selection and behaviour
+- Add **Appearance** in Settings with **System**, **Light**, and **Dark** options.
+- System follows the device night-mode signal only where reliable; otherwise retain the user's last explicit choice and explain the fallback.
+- Provide side-by-side or D-pad-switchable previews before applying.
+- Theme changes apply immediately and persist after restart, without reordering apps, widgets, rows or wallpaper.
+- Keep wallpaper and palette independent. Wallpaper-derived accents are optional and must never reduce text/focus contrast.
+- Use shared semantic tokens for home, settings, widget cards, dialogs, app rows, overlays, empty states and focus states; avoid one-off hard-coded colours.
+- Keep transitions subtle, short and disableable. No expensive blur on low-memory devices: simulate frosted glass with translucent fills and restrained borders/shadows, with a reduced-effects fallback.
+- Ensure the same UI remains usable at 720p, 1080p and 4K, with overscan-safe spacing and remote-first focus navigation.
+- On Android 4.4.4–5.1 maintenance builds, retain the compatible existing appearance; do not expose the new appearance controls unless the implementation is fully supported there.
+
 ## 3. Additional 3.5.0 improvements
 
 - Unified home customization screen for styles, widgets, app rows, wallpaper and theme.
