@@ -141,6 +141,24 @@ The supplied launcher feature description is a design/capability reference, not 
 ### Scope discipline
 - The 3.5.0 release remains anchored on widgets, the streaming hub, theme/palette engine, Appearance Studio, and core TV usability. Larger system-level utilities and integrations are evaluated separately and must not compromise reliability, privacy, security, or the low-resource target.
 
+
+## 2C. Explicit upstream reference repository
+
+The user's named reference project is **[techgenius1/tvOS-Launcher](https://github.com/techgenius1/tvOS-Launcher)**. Use its public README, feature documentation, architecture documentation, screenshots and source as the concrete reference when planning EmberHome's UI and capability design. This is more specific than a generic tvOS/macOS inspiration.
+
+Reference areas to study:
+- Night Scenes and Classic home layouts, Liquid Glass dock treatments, status row and home dashboard.
+- Search, Applications/Other Apps, Control Center, notifications/media controls and Recent Apps overlays.
+- First-run setup, settings information architecture, appearance controls, profiles and remote-first focus behaviour.
+- Java-only Android SDK build approach, resource/rendering strategy, lifecycle and low-memory performance techniques.
+
+Implementation rules:
+- EmberHome remains an independent launcher with its own product name, iconography, copy, colour identity, layout decisions and roadmap priorities. Do not copy tvOS Launcher branding or present its features as already implemented in EmberHome.
+- Recreate the interaction quality and visual principles using EmberHome's own design system; adapt rather than blindly clone layouts, assets, exact measurements or platform-specific behaviours.
+- The upstream repository declares **Apache License 2.0**. Before copying or adapting any source code or assets, verify the exact file's ownership and license; preserve required copyright/license notices, include applicable NOTICE material and document modifications. Do not assume every third-party asset or dependency is covered by the repository license.
+- Prefer independently implementing EmberHome's own components when a design reference is sufficient. Keep upstream attribution clear whenever code is reused.
+- Do not import the upstream project's feature claims as EmberHome guarantees. Verify each feature against Android API restrictions, device capabilities, privacy/security requirements and real TV hardware.
+
 ## 3. Additional 3.5.0 improvements
 
 - Unified home customization screen for styles, widgets, app rows, wallpaper and theme.
