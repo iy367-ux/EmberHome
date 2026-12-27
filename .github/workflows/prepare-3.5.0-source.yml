@@ -1,0 +1,59 @@
+name: Prepare EmberHome 3.5.0 source workspace
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up 3.5.0 development branch
+        run: |
+          if git ls-remote --exit-code --heads origin release/3.5.0 >/dev/null 2>&1; then
+            git fetch origin release/3.5.0
+            git switch -C release/3.5.0 origin/release/3.5.0
+          else
+            git switch -c release/3.5.0
+          fi
+
+      - name: Extract active Android source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f source/EmberHome-v2.0.0.zip
+          rm -rf /tmp/emberhome-source app
+          mkdir -p /tmp/emberhome-source app
+          unzip -q source/EmberHome-v2.0.0.zip -d /tmp/emberhome-source
+          SETTINGS="$(find /tmp/emberhome-source -type f \( -name settings.gradle -o -name settings.gradle.kts \) -print -quit)"
+          if [ -z "$SETTINGS" ]; then
+            echo "::error::No Gradle settings file found in the active source archive."
+            find /tmp/emberhome-source -maxdepth 4 -type f | sort | head -200
+            exit 1
+          fi
+          PROJECT_DIR="$(dirname "$SETTINGS")"
+          echo "Found Android project at: $PROJECT_DIR"
+          cp -a "$PROJECT_DIR"/. app/
+          test -f app/app/build.gradle -o -f app/app/build.gradle.kts -o -f app/build.gradle -o -f app/build.gradle.kts
+          echo "Extracted project files:"
+          find app -maxdepth 4 -type f | sort | head -250
+
+      - name: Commit editable source workspace
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app
+          if git diff --cached --quiet; then
+            echo "The source workspace is already up to date."
+          else
+            git commit -m "Prepare editable Android source for EmberHome 3.5.0"
+            git push origin release/3.5.0
+          fi
