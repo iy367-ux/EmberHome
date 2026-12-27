@@ -1,8 +1,8 @@
 # EmberHome 3.5.0 — Widgets & Living Themes
 
-**Release direction:** A more personal, information-rich Android TV home screen.
+**Release direction:** Improve the experience across the existing Android 4.4.4+ device range while introducing major new features for Android 6.0+.
 
-EmberHome 3.5.0 is planned as a feature release centred on two pillars: configurable home-screen widgets and a wallpaper-aware theme system inspired by the principles of Material You / Monet. The implementation must remain TV-first, remote-friendly, lightweight, privacy-respecting, and usable without Google Play Services.
+**Compatibility policy:** EmberHome 3.5.x continues to support Android 4.4.4 and newer. Devices below Android 6.0 receive maintenance, stability, performance, compatibility and visual refinements only; they do not receive the new 3.5.0 feature set. Android 6.0 (API 23) is the minimum for the new widgets, living themes and expanded customization features. With EmberHome 4.0.0, the minimum supported version will move to Android 6.0, and Android 4.4.4 support will end. The implementation must remain TV-first, remote-friendly, lightweight, privacy-respecting, and usable without Google Play Services.
 
 ## 1. Home-screen widgets
 
@@ -95,15 +95,32 @@ Build an EmberHome-owned palette engine inspired by dynamic colour design; do no
 
 This split avoids promising native widget support on Fire TV or OEM builds before it has been tested.
 
-## 5. Compatibility matrix
+## 5. Compatibility and staged support
 
-| Platform | Theme palette | Built-in widgets | Native Android widgets |
+### Android 4.4.4 through Android 5.1 (API 19–22) — maintenance track within 3.5.x
+- Continue to install and run EmberHome 3.5.x on supported legacy devices.
+- Deliver bug fixes, crash/stability fixes, app-list and package-change reliability improvements, performance and memory optimizations, remote-navigation fixes, layout/readability refinements, and compatibility maintenance where feasible.
+- Do not expose or advertise the new 3.5.0 widgets, wallpaper-derived Monet themes, or expanded customization features on these versions.
+- Keep legacy code paths isolated and avoid calling newer APIs without version checks or compatible fallbacks.
+
+### Android 6.0+ (API 23+) — full 3.5.x feature track
+- Receive the new built-in widgets, wallpaper-derived palette engine, curated themes, expanded customization and other 3.5.0 features.
+- Android 6.0–8.0: curated/manual palettes plus fallback extraction.
+- Android 8.1–11: WallpaperColors extraction where available plus manual palettes.
+- Android 12+: EmberHome palette engine; optionally follow system colour, but never require it.
+- Fire OS 8 / Android 11: EmberHome-generated palette; no Android 12 Monet dependency. Native widget support must be verified on device.
+
+### Android 4.0.0 policy
+- EmberHome 4.0.0 will require Android 6.0 (API 23) or newer.
+- Android 4.4.4–5.1 devices will remain on the final compatible 3.5.x release line and will not receive 4.0.0 feature updates.
+
+| Platform | 3.5.x availability | 3.5.x new features | 4.0.0 |
 | --- | --- | --- | --- |
-| Android 6.0–8.0 | Curated/manual + fallback extraction | Yes | Test individually; optional |
-| Android 8.1–11 | WallpaperColors extraction + manual | Yes | Optional, device-dependent |
-| Android 12+ | EmberHome palette engine; may optionally follow system colour | Yes | Optional, device-dependent |
-| Fire OS 8 / Android 11 | EmberHome-generated palette; no Android 12 Monet dependency | Yes | Must be verified on device |
-| Android 4.4.4 legacy | No 3.5.0 feature promise | No 3.5.0 feature promise | Not in active scope |
+| Android 4.4.4–5.1 | Yes | No — maintenance/improvements only | Not supported |
+| Android 6.0–8.0 | Yes | Yes, with palette fallbacks | Supported |
+| Android 8.1–11 | Yes | Yes, wallpaper-aware palettes | Supported |
+| Android 12+ | Yes | Yes; optional system colour integration | Supported |
+| Fire OS 8 / Android 11 | Yes | Yes; EmberHome palette engine | Supported, subject to device testing |
 
 ## 6. Acceptance criteria
 
@@ -116,7 +133,9 @@ This split avoids promising native widget support on Fire TV or OEM builds befor
 - Text, icons and focus states remain legible at 720p and 1080p and scale cleanly to 4K.
 - No ads, analytics, tracking, mandatory account, or always-on location access.
 - Memory and CPU usage are measured on a low-memory Android TV device before release.
-- Test on Fire OS 8 / Android 11 and at least one Android TV / Google TV device before calling the release stable.
+- Test the legacy 3.5.x maintenance build on at least one Android 4.4.4–5.1 device.
+- Test the full 3.5.0 feature build on Fire OS 8 / Android 11 and at least one Android TV / Google TV device before calling the release stable.
+- Verify that Android 4.4.4–5.1 never displays unavailable 3.5.0 feature entry points.
 
 ## 7. Engineering note
 
