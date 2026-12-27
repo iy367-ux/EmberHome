@@ -3,256 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#11151D">
-<meta name="description" content="EmberHome — a remote-friendly home-screen launcher for Android TVs and streaming devices. Official downloads, installation help and compatibility notes.">
+<meta name="theme-color" content="#111318">
+<meta name="description" content="EmberHome is a remote-friendly, customizable launcher for Android TVs and streaming devices. Explore the experience and find your build.">
 <link rel="icon" type="image/svg+xml" href="./assets/emberhome-mark.svg">
-<title>EmberHome — A home screen that feels like home</title>
+<title>EmberHome — Your TV, your home</title>
 <style>
-:root{color-scheme:dark;--bg:#11151D;--paper:#F0EDE8;--ink:#F3F0EB;--muted:#BAC2CA;--quiet:#929DA8;--line:#4B5866;--panel:#354353;--panel2:#414F5E;--ember:#C47A50;--green:#D5DCE2;--max:1240px}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-button,a{-webkit-tap-highlight-color:transparent}
-.wrap{width:min(var(--max),calc(100% - 64px));margin-inline:auto}
-header{height:82px;border-bottom:1px solid var(--line);display:flex;align-items:center}
-.nav{display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:36px;height:36px;display:block}
-.brand-name{font-size:16px;letter-spacing:-.045em;font-weight:760}
-.brand-name span{color:#C47A50;font-weight:450}
-.nav-right{display:flex;align-items:center;gap:31px}
-.nav-right a{font-size:12px;color:#c1c7bc;text-decoration:none}
-.nav-right a:hover{color:var(--ember)}
-.nav-right .nav-download{padding:9px 15px;border:1px solid #67725f;border-radius:3px;color:var(--ink)}
-.nav-right .nav-download:hover{background:var(--paper);color:var(--bg);border-color:var(--paper)}
-.hero{padding:100px 0 88px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:7vw;align-items:center}
-.index{font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:var(--ember);font-weight:750;display:flex;align-items:center;gap:12px}
-.index:before{content:"";width:29px;height:1px;background:var(--ember)}
-h1{font-size:clamp(56px,8.2vw,108px);line-height:.91;letter-spacing:-.085em;font-weight:690;margin:27px 0 27px;max-width:780px}
-h1 span{color:var(--green)}
-.intro{max-width:490px;font-size:16px;line-height:1.75;color:#b7beb3;margin:0}
-.hero-actions{display:flex;align-items:center;gap:22px;margin-top:34px;flex-wrap:wrap}
-.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:12px;font-weight:760;letter-spacing:.015em;padding:13px 18px;border-radius:3px;background:var(--ember);color:#11151D;transition:background .2s,color .2s}
-.button:hover{background:#D99A75}
-.underlink{font-size:12px;text-decoration:none;color:#c2c9bd;border-bottom:1px solid #697367;padding:4px 0}
-.underlink:hover{color:var(--ember);border-color:var(--ember)}
-.hero-footnote{margin-top:19px;font-size:10px;color:var(--quiet);letter-spacing:.025em}
-.brand-panel{min-height:350px;position:relative;border:1px solid #536273;background:var(--panel);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.brand-panel:before,.brand-panel:after{content:"";position:absolute;border:1px solid rgba(213,220,226,.14);border-radius:50%;width:270px;height:270px}
-.brand-panel:after{width:370px;height:370px}
-.brand-panel img{width:148px;height:148px;position:relative;z-index:1;filter:drop-shadow(0 18px 34px rgba(0,0,0,.25))}
-.panel-caption{position:absolute;bottom:16px;left:18px;right:18px;display:flex;justify-content:space-between;color:#C4CDD5;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
-.marquee{border-bottom:1px solid var(--line);padding:16px 0}
-.marquee-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.marquee span{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#BAC2CA}
-.marquee strong{color:var(--ember);font-weight:650}
-section{padding:83px 0;border-bottom:1px solid var(--line)}
-.section-label{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--ember);font-weight:750;margin:0 0 17px}
-.section-heading{display:grid;grid-template-columns:1fr minmax(220px,390px);gap:45px;align-items:end;margin-bottom:35px}
-h2{font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.07em;font-weight:650;margin:0}
-.section-heading p{color:var(--muted);font-size:13px;line-height:1.75;margin:0}
-.release-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:22px}
-.release-head .section-label{margin-bottom:15px}
-.github-link{font-size:11px;color:#c1c8bc;text-decoration:none;border-bottom:1px solid #667061;padding-bottom:5px;white-space:nowrap}
-.github-link:hover{color:var(--ember);border-color:var(--ember)}
-.release-status{font-size:11px;color:var(--quiet);min-height:20px;margin:0 0 7px}
-.release-list{border-top:1px solid #536273}
-.release-row{display:grid;grid-template-columns:75px minmax(0,1fr) 120px 150px;gap:20px;align-items:center;padding:20px 5px;border-bottom:1px solid var(--line)}
-.release-row:nth-child(even){background:rgba(53,67,83,.22)}\n.release-row:hover{background:rgba(196,122,80,.10)}
-.release-index{font-size:10px;color:var(--quiet);letter-spacing:.12em}
-.release-title{font-size:17px;letter-spacing:-.035em;font-weight:670}
-.release-sub{font-size:11px;color:var(--muted);margin-top:3px;max-width:650px;overflow-wrap:anywhere}
-.release-type{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:#D5DCE2;border:1px solid #667585;padding:5px 8px;width:max-content}
-.release-type.beta{color:var(--ember);border-color:#95664D}
-.download-link{font-size:11px;text-align:center;text-decoration:none;padding:10px 12px;border:1px solid #8A6655;color:var(--paper);border-radius:2px;font-weight:700}
-.download-link:hover{background:var(--ember);color:var(--bg);border-color:var(--ember)}
-.download-link.disabled{color:#737e72;border-color:#394238;pointer-events:none}
-.empty{padding:22px 5px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
-.how-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.step{padding:25px 20px 27px;background:var(--panel);min-height:174px}
-.step+.step{border-left:1px solid var(--bg);padding-left:20px}
-.step-no{font-size:10px;letter-spacing:.15em;color:var(--ember)}
-.step h3{font-size:16px;letter-spacing:-.03em;font-weight:650;margin:22px 0 7px}
-.step p{font-size:12px;line-height:1.7;color:var(--muted);margin:0;max-width:300px}
-.code-line{margin-top:24px;padding:20px 22px;border:1px solid #536273;background:var(--panel);display:flex;align-items:center;justify-content:space-between;gap:20px}
-.code-label{font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:#aeb8a4}
-.code-number{font-size:31px;letter-spacing:.1em;font-weight:650;color:var(--paper);line-height:1.25}
-.copy-button{font:inherit;font-size:11px;font-weight:700;color:var(--paper);background:transparent;border:1px solid #8A6655;border-radius:2px;padding:9px 13px;cursor:pointer}
-.copy-button:hover{background:var(--paper);color:var(--bg)}
-.compat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
-.compat-item{background:var(--panel);padding:25px}
-.compat-item h3{font-size:15px;margin:0 0 8px;font-weight:650}
-.compat-item p{font-size:12px;line-height:1.75;color:var(--muted);margin:0}
-.compat-item .tag{display:block;margin-top:17px;color:var(--ember);font-size:9px;text-transform:uppercase;letter-spacing:.13em}
-.docs-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.doc-link{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 20px;border:1px solid var(--line);background:rgba(53,67,83,.52);text-decoration:none;transition:border-color .2s,background .2s}
-.doc-link:hover{border-color:#8D9AA7;background:#414F5E}
-.doc-link strong{font-size:13px;font-weight:650}
-.doc-link small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
-.doc-link .arrow{color:var(--ember);font-size:17px}
-footer{padding:29px 0 36px}
-.footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.footer-brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-size:12px;font-weight:700}
-.footer-brand img{width:24px;height:24px}
-.footer-note{font-size:10px;color:var(--quiet)}
-.footer-links{display:flex;gap:20px}
-.footer-links a{font-size:10px;color:#BAC2CA;text-decoration:none}
-.footer-links a:hover{color:var(--ember)}
-@media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:38px}.brand-panel{min-height:270px}.brand-panel img{width:120px;height:120px}.section-heading{grid-template-columns:1fr;gap:16px}.release-row{grid-template-columns:45px minmax(0,1fr) 90px 125px;gap:12px}}
-@media(max-width:600px){.wrap{width:calc(100% - 36px)}header{height:68px}.nav-right{gap:15px}.nav-right a:not(.nav-download){display:none}.hero{padding:72px 0 62px}h1{font-size:clamp(53px,14vw,76px)}.brand-panel{min-height:235px}.marquee-inner{justify-content:flex-start;column-gap:25px;row-gap:8px}section{padding:61px 0}.release-head{align-items:start;flex-direction:column}.release-row{grid-template-columns:32px minmax(0,1fr) 75px;gap:9px;padding:17px 2px}.release-type{font-size:8px;padding:4px 5px}.download-link{grid-column:2/4;justify-self:start;min-width:140px}.how-grid{grid-template-columns:1fr}.step{min-height:0;padding:20px 0}.step+.step{border-left:0;border-top:1px solid var(--line);padding:20px 0}.step h3{margin:10px 0 5px}.compat-grid,.docs-row{grid-template-columns:1fr}.code-line{padding:15px;gap:10px}.code-number{font-size:25px}.footer-row{align-items:flex-start;flex-direction:column}}
+:root{color-scheme:dark;--bg:#111318;--surface:#191d24;--surface2:#202630;--ink:#f3f0eb;--muted:#a9afb8;--quiet:#737d89;--line:#303844;--ember:#e18a55;--ember2:#f2a878;--max:1200px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}button,a{-webkit-tap-highlight-color:transparent}.wrap{width:min(var(--max),calc(100% - 64px));margin:auto}
+header{height:76px;position:sticky;top:0;z-index:20;background:rgba(17,19,24,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;text-decoration:none}.brand img{width:34px;height:34px}.brand-name{font-size:16px;font-weight:760;letter-spacing:-.05em}.brand-name span{color:var(--ember);font-weight:500}.nav-right{display:flex;align-items:center;gap:28px}.nav-right a{font-size:12px;color:var(--muted);text-decoration:none;transition:color .2s}.nav-right a:hover{color:var(--ember2)}.nav-right .nav-download{padding:10px 16px;border:1px solid #76513e;border-radius:6px;color:var(--ink)}.nav-right .nav-download:hover{background:var(--ember);border-color:var(--ember);color:#171411}
+.hero{position:relative;overflow:hidden;padding:105px 0 88px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 78% 38%,rgba(190,102,57,.16),transparent 38%),linear-gradient(180deg,#151920 0%,var(--bg) 100%)}.hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(90deg,transparent,#000)}.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:6vw;align-items:center}.eyebrow,.section-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ember);font-weight:750}.eyebrow{display:flex;align-items:center;gap:11px}.eyebrow:before{content:"";width:26px;height:1px;background:var(--ember)}h1{font-size:clamp(58px,7.4vw,96px);line-height:.94;letter-spacing:-.085em;font-weight:680;margin:25px 0 24px;max-width:700px}h1 span{color:var(--ember)}.intro{max-width:500px;font-size:16px;line-height:1.8;color:#b9c0c8;margin:0}.hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:32px}.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 19px;background:var(--ember);color:#171411;border:1px solid var(--ember);border-radius:6px;text-decoration:none;font-size:12px;font-weight:780;transition:transform .2s,background .2s}.button:hover{background:var(--ember2);transform:translateY(-2px)}.underlink{font-size:12px;color:#c4c9cf;text-decoration:none;border-bottom:1px solid #626b76;padding:5px 0}.underlink:hover{color:var(--ember2);border-color:var(--ember)}.hero-footnote{font-size:10px;color:var(--quiet);margin:18px 0 0}
+.hero-visual{position:relative;min-height:390px;display:grid;place-items:center}.visual-glow{position:absolute;width:72%;aspect-ratio:1;border-radius:50%;background:rgba(213,111,63,.17);filter:blur(70px)}.tv-frame{position:relative;width:min(100%,510px);padding:10px;border:1px solid #515965;border-radius:15px;background:linear-gradient(145deg,#343b45,#101319 55%);box-shadow:0 35px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04)}.tv-screen{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:8px;background:radial-gradient(ellipse at 75% 18%,rgba(224,138,85,.28),transparent 35%),linear-gradient(135deg,#252d39,#11151d 72%);display:flex;flex-direction:column;justify-content:space-between;padding:7%}.screen-top{display:flex;justify-content:space-between;align-items:center;color:#d9dce0;font-size:clamp(8px,1vw,11px)}.screen-brand{font-weight:750;letter-spacing:-.04em}.screen-brand span{color:var(--ember)}.screen-clock{color:#aeb5bf}.screen-title{font-size:clamp(18px,2.7vw,32px);line-height:1.05;letter-spacing:-.06em;font-weight:650}.screen-sub{font-size:clamp(7px,.85vw,10px);color:#aeb5bf;margin-top:5px}.app-row{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:16px}.app-tile{aspect-ratio:1.4;border-radius:6px;background:linear-gradient(145deg,#394351,#222a35);border:1px solid rgba(255,255,255,.09);display:grid;place-items:center;font-size:clamp(9px,1.25vw,15px);font-weight:750;color:#e8e6e2}.app-tile:nth-child(2){background:linear-gradient(145deg,#6e4436,#32251f)}.app-tile:nth-child(3){background:linear-gradient(145deg,#435b68,#263640)}.app-tile:nth-child(4){background:linear-gradient(145deg,#5c5140,#302a23)}.app-tile:nth-child(5){background:linear-gradient(145deg,#4b4c64,#27283b)}.tv-stand{width:24%;height:13px;background:linear-gradient(#555d68,#252a32);clip-path:polygon(36% 0,64% 0,76% 100%,24% 100%)}.tv-base{width:36%;height:5px;border-radius:50%;background:#343a44;filter:blur(1px)}.visual-caption{position:absolute;bottom:0;right:2%;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#858e99}
+.trustbar{border-bottom:1px solid var(--line);background:#14171d}.trustbar-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:18px 0}.trustbar span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#aab1ba}.trustbar b{color:var(--ember);font-weight:700}
+section{padding:88px 0;border-bottom:1px solid var(--line)}.section-heading{display:grid;grid-template-columns:1fr minmax(250px,390px);gap:50px;align-items:end;margin-bottom:38px}.section-label{margin:0 0 16px}h2{font-size:clamp(36px,5vw,59px);line-height:1.02;letter-spacing:-.075em;font-weight:660;margin:0}.section-heading>p{font-size:13px;line-height:1.85;color:var(--muted);margin:0}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.feature{padding:25px;background:linear-gradient(145deg,#202630,#171b22);border:1px solid var(--line);border-radius:9px;min-height:180px}.feature-mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid #694b3b;border-radius:8px;color:var(--ember);font-size:16px}.feature h3{font-size:15px;margin:21px 0 6px;letter-spacing:-.025em}.feature p{font-size:12px;line-height:1.75;color:var(--muted);margin:0}
+.gallery-note{margin:0 0 22px;padding:13px 16px;border-left:2px solid var(--ember);background:rgba(225,138,85,.07);color:#b9bec5;font-size:11px;line-height:1.75}.gallery-note strong{color:var(--ember2)}.screenshot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.screenshot-card{margin:0;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:9px;overflow:hidden;transition:transform .25s,border-color .25s}.screenshot-card:hover{transform:translateY(-3px);border-color:#78523e}.screenshot-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top}.screenshot-card figcaption{padding:13px 15px;font-size:11px;color:#d6d8dc;letter-spacing:.025em}.screenshot-card figcaption span{float:right;color:var(--quiet);font-size:9px;text-transform:uppercase;letter-spacing:.1em}
+.release-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:22px}.release-head .section-label{margin-bottom:15px}.github-link{font-size:11px;color:#c1c8cf;text-decoration:none;border-bottom:1px solid #626c77;padding-bottom:5px;white-space:nowrap}.github-link:hover{color:var(--ember);border-color:var(--ember)}.release-status{font-size:11px;color:var(--quiet);min-height:20px;margin:0 0 9px}.release-list{border-top:1px solid var(--line)}.release-row{display:grid;grid-template-columns:60px minmax(0,1fr) 100px 145px;gap:18px;align-items:center;padding:19px 12px;border-bottom:1px solid var(--line);transition:background .2s}.release-row:hover{background:rgba(225,138,85,.055)}.release-index{font-size:10px;color:var(--quiet);letter-spacing:.12em}.release-title{font-size:16px;letter-spacing:-.035em;font-weight:680}.release-sub{font-size:11px;color:var(--muted);margin-top:3px;max-width:650px;overflow-wrap:anywhere}.release-type{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:#d9dedf;border:1px solid #59636e;padding:5px 8px;width:max-content;border-radius:4px}.release-type.beta{color:var(--ember2);border-color:#81583f}.download-link{font-size:11px;text-align:center;text-decoration:none;padding:10px 12px;border:1px solid #80583f;color:var(--ink);border-radius:5px;font-weight:700}.download-link:hover{background:var(--ember);color:#171411;border-color:var(--ember)}.download-link.disabled{color:#737d89;border-color:#39414c;pointer-events:none}.empty{padding:22px 5px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.install-panel{display:grid;grid-template-columns:1fr .75fr;gap:40px;align-items:center;padding:32px;border:1px solid var(--line);border-radius:10px;background:radial-gradient(ellipse at 90% 10%,rgba(225,138,85,.12),transparent 42%),var(--surface)}.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step-no{font-size:10px;letter-spacing:.15em;color:var(--ember)}.step h3{font-size:14px;letter-spacing:-.025em;margin:12px 0 5px}.step p{font-size:11px;line-height:1.7;color:var(--muted);margin:0}.code-box{padding:22px;border:1px solid #624a3d;background:#171a20;border-radius:8px}.code-label{font-size:9px;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}.code-number{font-size:35px;letter-spacing:.12em;font-weight:720;line-height:1.3;margin:5px 0 15px}.copy-button{font:inherit;font-size:11px;font-weight:700;color:var(--ink);background:transparent;border:1px solid #80583f;border-radius:5px;padding:9px 13px;cursor:pointer}.copy-button:hover{background:var(--ember);color:#171411}
+.compat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.compat-item{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px}.compat-item h3{font-size:14px;margin:0 0 8px}.compat-item p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}.compat-item .tag{display:block;margin-top:15px;color:var(--ember);font-size:9px;text-transform:uppercase;letter-spacing:.13em}
+.docs-row{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.doc-link{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 19px;border:1px solid var(--line);background:var(--surface);border-radius:7px;text-decoration:none;transition:border-color .2s,background .2s}.doc-link:hover{border-color:#80583f;background:var(--surface2)}.doc-link strong{font-size:12px;font-weight:680}.doc-link small{display:block;font-size:10px;color:var(--muted);margin-top:3px}.doc-link .arrow{color:var(--ember);font-size:17px}
+footer{padding:28px 0 34px}.footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-size:12px;font-weight:720}.footer-brand img{width:24px;height:24px}.footer-note{font-size:10px;color:var(--quiet)}.footer-links{display:flex;gap:20px}.footer-links a{font-size:10px;color:var(--muted);text-decoration:none}.footer-links a:hover{color:var(--ember)}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:45px}.hero-visual{min-height:340px}.tv-frame{width:min(82%,510px)}.section-heading{grid-template-columns:1fr;gap:16px}.install-panel{grid-template-columns:1fr}.code-box{max-width:330px;width:100%}}
+@media(max-width:620px){.wrap{width:calc(100% - 36px)}header{height:66px}.nav-right{gap:13px}.nav-right a:not(.nav-download){display:none}.nav-right .nav-download{padding:8px 12px}.hero{padding:70px 0 58px}h1{font-size:clamp(53px,14vw,76px)}.hero-visual{min-height:250px}.tv-frame{width:100%;padding:6px}.tv-stand{height:9px}.visual-caption{bottom:-4px}.trustbar-inner{justify-content:flex-start;gap:10px 22px}.trustbar span{font-size:9px}section{padding:64px 0}.feature-grid{grid-template-columns:1fr}.feature{min-height:0;padding:20px}.feature h3{margin:13px 0 5px}.screenshot-grid{grid-template-columns:1fr}.release-head{align-items:start;flex-direction:column}.release-row{grid-template-columns:28px minmax(0,1fr) 74px;gap:8px;padding:16px 2px}.release-type{font-size:8px;padding:4px 5px}.download-link{grid-column:2/4;justify-self:start;min-width:135px}.install-panel{padding:20px;gap:26px}.how-grid{grid-template-columns:1fr;gap:18px}.compat-grid,.docs-row{grid-template-columns:1fr}.footer-row{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-
-/* Screenshot gallery */
-.gallery-note{margin:0 0 24px;padding:15px 18px;border:1px solid #8A6655;background:rgba(196,122,80,.08);color:#E4D9D1;font-size:12px;line-height:1.75}
-.gallery-note strong{color:var(--ember)}
-.screenshot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.screenshot-card{margin:0;min-width:0;border:1px solid var(--line);background:var(--panel);overflow:hidden}
-.screenshot-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top}
-.screenshot-card figcaption{padding:12px 14px;font-size:11px;letter-spacing:.025em;color:var(--ink)}
-@media(max-width:600px){.screenshot-grid{grid-template-columns:1fr}.screenshot-card img{aspect-ratio:16/9}}
 </style>
 </head>
 <body>
-<header>
- <div class="wrap nav">
-  <a class="brand" href="#top" aria-label="EmberHome home"><img src="./assets/emberhome-mark.svg" alt=""><span class="brand-name">Ember<span>Home</span></span></a>
-  <nav class="nav-right" aria-label="Main navigation"><a href="#about">About</a><a href="#screenshots">Screenshots</a><a href="#compatibility">Compatibility</a><a class="nav-download" href="#downloads">Downloads</a></nav>
- </div>
-</header>
+<header><div class="wrap nav">
+<a class="brand" href="#top" aria-label="EmberHome home"><img src="./assets/emberhome-mark.svg" alt=""><span class="brand-name">Ember<span>Home</span></span></a>
+<nav class="nav-right" aria-label="Main navigation"><a href="#experience">Experience</a><a href="#screenshots">Gallery</a><a href="#compatibility">Compatibility</a><a class="nav-download" href="#downloads">Get EmberHome ↗</a></nav>
+</div></header>
 <main id="top">
- <div class="hero">
-  <div class="wrap hero-grid">
-   <div>
-    <div class="index">An independent Android TV launcher</div>
-    <h1>A home screen<br>that feels like <span>home.</span></h1>
-    <p class="intro">EmberHome is a remote-friendly launcher for Android TVs and streaming devices. A considered starting point for the apps you use, without making the television feel like another phone.</p>
-    <div class="hero-actions"><a class="button" href="#downloads">Find your download</a><a class="underlink" href="https://github.com/iy367-ux/EmberHome">Explore the source ↗</a></div>
-    <p class="hero-footnote">Choose a build for your Android version. Keep your device's original launcher installed.</p>
-   </div>
-   <div class="brand-panel" aria-label="EmberHome brand mark">
-    <img src="./assets/emberhome-mark.svg" alt="EmberHome geometric E emblem">
-    <div class="panel-caption"><span>EmberHome</span><span>Made for the big screen</span></div>
-   </div>
-  </div>
- </div>
- <div class="marquee"><div class="wrap marquee-inner"><span><strong>01</strong> &nbsp; Android TV & streaming devices</span><span><strong>02</strong> &nbsp; Remote-friendly navigation</span><span><strong>03</strong> &nbsp; Open project</span></div></div>
- <section id="about">
-  <div class="wrap">
-   <div class="section-heading"><div><p class="section-label">01 / The project</p><h2>Made for the<br>way TVs work.</h2></div><p>Television is a different kind of screen. You sit further away. You navigate with a remote. EmberHome is an independent launcher project focused on a clean home-screen experience and practical D-pad navigation.</p></div>
-   <div class="docs-row">
-    <a class="doc-link" href="https://github.com/iy367-ux/EmberHome"><span><strong>Open-source project</strong><small>Browse the code and project history</small></span><span class="arrow">↗</span></a>
-    <a class="doc-link" href="https://github.com/iy367-ux/EmberHome/issues/new/choose"><span><strong>Feedback & bug reports</strong><small>Share an issue or suggest an improvement</small></span><span class="arrow">↗</span></a>
-   </div>
-  </div>
- </section>
-
- <section id="screenshots">
-  <div class="wrap">
-   <div class="section-heading"><div><p class="section-label">02 / Look around</p><h2>See EmberHome<br>in action.</h2></div><p>A preview of the home-screen styles, settings and personalization screens being developed for EmberHome.</p></div>
-   <p class="gallery-note"><strong>Preview notice:</strong> The app icons and logos shown in these screenshots are illustrative placeholders for demonstration purposes only. They are not the actual icons supplied with EmberHome. On your TV, EmberHome will use the real icons/logos provided by the apps installed on your device.</p>
-   <div class="screenshot-grid">
-    <figure class="screenshot-card"><img src="./assets/02-ember-dock.png" alt="Ember Dock home style preview" loading="lazy"><figcaption>Ember Dock</figcaption></figure>
-    <figure class="screenshot-card"><img src="./assets/03-cinema-rail.png" alt="Cinema Rail home style preview" loading="lazy"><figcaption>Cinema Rail</figcaption></figure>
-    <figure class="screenshot-card"><img src="./assets/04-glass-tvos.png" alt="Glass tvOS home style preview" loading="lazy"><figcaption>Glass tvOS</figcaption></figure>
-    <figure class="screenshot-card"><img src="./assets/05-google-tv.png" alt="Google TV inspired home style preview" loading="lazy"><figcaption>Google TV style</figcaption></figure>
-    <figure class="screenshot-card"><img src="./assets/06-settings.png" alt="EmberHome settings screen preview" loading="lazy"><figcaption>Settings</figcaption></figure>
-    <figure class="screenshot-card"><img src="./assets/07-wallpapers.png" alt="EmberHome wallpaper selection preview" loading="lazy"><figcaption>Wallpapers</figcaption></figure>
-    <figure class="screenshot-card"><img src="./assets/08-manage-apps.png" alt="EmberHome manage apps screen preview" loading="lazy"><figcaption>Manage Apps</figcaption></figure>
-    <figure class="screenshot-card"><img src="./assets/09-screensaver-gallery.png" alt="EmberHome screensaver gallery preview" loading="lazy"><figcaption>Screensaver Gallery</figcaption></figure>
-    <figure class="screenshot-card"><img src="./assets/10-profile.png" alt="EmberHome profile screen preview" loading="lazy"><figcaption>Profile</figcaption></figure>
-   </div>
-  </div>
- </section>
- <section id="downloads">
-  <div class="wrap">
-   <div class="release-head"><div><p class="section-label">02 / Download library</p><h2>Choose your build.</h2></div><a class="github-link" href="https://github.com/iy367-ux/EmberHome/releases">All GitHub releases ↗</a></div>
-   <p class="release-status" id="release-status" role="status" aria-live="polite">Checking the official release library…</p>
-   <div class="release-list" id="release-list"><div class="empty">Loading published EmberHome versions…</div></div>
-  </div>
- </section>
- <section id="install">
-  <div class="wrap">
-   <div class="section-heading"><div><p class="section-label">03 / Install on your TV</p><h2>Get it on<br>the big screen.</h2></div><p>Use the Downloader app on a compatible Android TV or streaming device. Enter the code below to open this official download page directly on your television.</p></div>
-   <div class="how-grid">
-    <article class="step"><div class="step-no">STEP 01</div><h3>Open Downloader</h3><p>Install and launch the Downloader app on your Android TV or streaming device.</p></article>
-    <article class="step"><div class="step-no">STEP 02</div><h3>Enter the code</h3><p>Type the EmberHome code below and select Go to open the version picker.</p></article>
-    <article class="step"><div class="step-no">STEP 03</div><h3>Choose and install</h3><p>Select a build that supports your device, download the APK and follow Android's installation prompts.</p></article>
-   </div>
-   <div class="code-line"><div><div class="code-label">Downloader code</div><div class="code-number" id="downloader-code">7686858</div></div><button class="copy-button" id="copy-code" type="button">Copy code</button></div>
-  </div>
- </section>
- <section id="compatibility">
-  <div class="wrap">
-   <div class="section-heading"><div><p class="section-label">04 / Compatibility</p><h2>Know before<br>you install.</h2></div><p>Android TV firmware varies between manufacturers. Check the Android version and release notes before installing; a compatible APK does not guarantee every device feature will behave identically.</p></div>
-   <div class="compat-grid">
-    <article class="compat-item"><h3>Existing editions</h3><p>Published EmberHome editions have supported Android 4.4.4 and newer, depending on the specific build and device.</p><span class="tag">Check each release</span></article>
-    <article class="compat-item"><h3>Legacy · Android 4.4.4</h3><p>The KitKat-compatible line is being deprecated. Historical builds are preserved for existing devices, but should not be expected to receive new features or ongoing maintenance.</p><span class="tag">Legacy support · limited future updates</span></article>
-    <article class="compat-item"><h3>Future development</h3><p>Active development is moving to Android 6.0 (API 23) and newer. Check release notes for the minimum Android version of each build.</p><span class="tag">Android 6.0+ direction</span></article>
-    <article class="compat-item"><h3>Keep a way back</h3><p>Do not disable or remove your device's stock launcher as a routine installation step. Keep it available in case you need to switch back.</p><span class="tag">Installation advice</span></article>
-   </div>
-  </div>
- </section>
- <section id="help">
-  <div class="wrap">
-   <div class="section-heading"><div><p class="section-label">05 / Documentation</p><h2>Need a hand?</h2></div><p>Installation steps, troubleshooting and project details live alongside the source. If something goes wrong, include your device model, Android version and EmberHome version when asking for help.</p></div>
-   <div class="docs-row">
-    <a class="doc-link" href="https://github.com/iy367-ux/EmberHome/blob/main/docs/INSTALLATION.md"><span><strong>Installation guide</strong><small>Downloader, ADB and troubleshooting</small></span><span class="arrow">↗</span></a>
-    <a class="doc-link" href="https://github.com/iy367-ux/EmberHome/blob/main/docs/BRANCHES.md"><span><strong>Branch guide</strong><small>Understand active and legacy code</small></span><span class="arrow">↗</span></a>
-    <a class="doc-link" href="https://github.com/iy367-ux/EmberHome/issues"><span><strong>Known issues</strong><small>Browse open reports and discussions</small></span><span class="arrow">↗</span></a>
-    <a class="doc-link" href="https://github.com/iy367-ux/EmberHome"><span><strong>Source repository</strong><small>Follow the project's development</small></span><span class="arrow">↗</span></a>
-   </div>
-  </div>
- </section>
+<div class="hero"><div class="wrap hero-grid">
+<div><div class="eyebrow">An independent Android TV launcher</div><h1>Your TV.<br>Your space.<br><span>Your home.</span></h1>
+<p class="intro">A calmer, more personal home screen for Android TVs and streaming devices. Built around the way you actually use a television: from the sofa, with a remote in hand.</p>
+<div class="hero-actions"><a class="button" href="#downloads">Find your build <span aria-hidden="true">↗</span></a><a class="underlink" href="https://github.com/iy367-ux/EmberHome">Explore the open project ↗</a></div>
+<p class="hero-footnote">Choose a build for your Android version. Keep your device's original launcher installed.</p></div>
+<div class="hero-visual" aria-label="Illustrative EmberHome television interface"><div class="visual-glow"></div><div class="tv-frame"><div class="tv-screen">
+<div class="screen-top"><span class="screen-brand">Ember<span>Home</span></span><span class="screen-clock">YOUR SCREEN · YOUR WAY</span></div>
+<div><div class="screen-title">Good evening.</div><div class="screen-sub">Everything you watch, one place to start.</div><div class="app-row"><div class="app-tile">▶</div><div class="app-tile">N</div><div class="app-tile">P</div><div class="app-tile">♫</div><div class="app-tile">＋</div></div></div>
+</div></div><div class="tv-stand"></div><div class="tv-base"></div><div class="visual-caption">A home screen, reimagined</div></div>
+</div></div>
+<div class="trustbar"><div class="wrap trustbar-inner"><span><b>01</b> &nbsp; Made for the big screen</span><span><b>02</b> &nbsp; Remote-first navigation</span><span><b>03</b> &nbsp; Customizable experience</span><span><b>04</b> &nbsp; Open project</span></div></div>
+<section id="experience"><div class="wrap">
+<div class="section-heading"><div><p class="section-label">01 / The experience</p><h2>A better place<br>to begin.</h2></div><p>Television deserves an interface designed for distance, shared spaces and simple navigation. EmberHome brings your apps and personal touches together without treating your TV like a phone.</p></div>
+<div class="feature-grid">
+<article class="feature"><div class="feature-mark">⌘</div><h3>Make it yours</h3><p>Explore distinct home-screen styles and shape the layout around how you like to watch.</p></article>
+<article class="feature"><div class="feature-mark">▤</div><h3>Remote-friendly</h3><p>Designed for directional-pad navigation, clear focus and comfortable viewing from the sofa.</p></article>
+<article class="feature"><div class="feature-mark">✳</div><h3>Personal details</h3><p>Bring personality to your screen with wallpapers, screensavers and practical app management.</p></article>
+</div></div></section>
+<section id="screenshots"><div class="wrap">
+<div class="section-heading"><div><p class="section-label">02 / Take a look</p><h2>Different moods.<br>One home.</h2></div><p>Explore the launcher styles and personalization screens being developed for EmberHome.</p></div>
+<p class="gallery-note"><strong>Preview notice:</strong> Some app icons and logos in these concept screenshots are illustrative placeholders, not the actual icons supplied with EmberHome. Your TV uses the icons provided by apps installed on your device.</p>
+<div class="screenshot-grid">
+<figure class="screenshot-card"><img src="./assets/02-ember-dock.png" alt="Ember Dock home style preview" loading="lazy"><figcaption>Ember Dock <span>Home style</span></figcaption></figure>
+<figure class="screenshot-card"><img src="./assets/03-cinema-rail.png" alt="Cinema Rail home style preview" loading="lazy"><figcaption>Cinema Rail <span>Home style</span></figcaption></figure>
+<figure class="screenshot-card"><img src="./assets/04-glass-tvos.png" alt="Glass tvOS home style preview" loading="lazy"><figcaption>Glass tvOS <span>Home style</span></figcaption></figure>
+<figure class="screenshot-card"><img src="./assets/05-google-tv.png" alt="Google TV inspired home style preview" loading="lazy"><figcaption>Google TV style <span>Home style</span></figcaption></figure>
+<figure class="screenshot-card"><img src="./assets/06-settings.png" alt="EmberHome settings screen preview" loading="lazy"><figcaption>Settings <span>Personalization</span></figcaption></figure>
+<figure class="screenshot-card"><img src="./assets/07-wallpapers.png" alt="EmberHome wallpaper selection preview" loading="lazy"><figcaption>Wallpapers <span>Personalization</span></figcaption></figure>
+<figure class="screenshot-card"><img src="./assets/08-manage-apps.png" alt="EmberHome manage apps screen preview" loading="lazy"><figcaption>Manage Apps <span>Organization</span></figcaption></figure>
+<figure class="screenshot-card"><img src="./assets/09-screensaver-gallery.png" alt="EmberHome screensaver gallery preview" loading="lazy"><figcaption>Screensaver Gallery <span>Personalization</span></figcaption></figure>
+<figure class="screenshot-card"><img src="./assets/10-profile.png" alt="EmberHome profile screen preview" loading="lazy"><figcaption>Profile <span>Personalization</span></figcaption></figure>
+</div></div></section>
+<section id="downloads"><div class="wrap">
+<div class="release-head"><div><p class="section-label">03 / Download library</p><h2>Find your EmberHome.</h2></div><a class="github-link" href="https://github.com/iy367-ux/EmberHome/releases">All GitHub releases ↗</a></div>
+<p class="release-status" id="release-status" role="status" aria-live="polite">Checking the official release library…</p><div class="release-list" id="release-list"><div class="empty">Loading published EmberHome versions…</div></div>
+</div></section>
+<section id="install"><div class="wrap">
+<div class="section-heading"><div><p class="section-label">04 / Installation</p><h2>On your TV<br>in a few steps.</h2></div><p>Use the Downloader app on a compatible Android TV or streaming device. Enter the code to open the official EmberHome download page directly on your television.</p></div>
+<div class="install-panel"><div class="how-grid">
+<article class="step"><div class="step-no">STEP 01</div><h3>Open Downloader</h3><p>Install and launch the Downloader app on your Android TV or streaming device.</p></article>
+<article class="step"><div class="step-no">STEP 02</div><h3>Enter the code</h3><p>Type the EmberHome code and select Go to open the version picker.</p></article>
+<article class="step"><div class="step-no">STEP 03</div><h3>Choose your build</h3><p>Check Android compatibility, download the APK and follow the installation prompts.</p></article>
+</div><div class="code-box"><div class="code-label">Downloader code</div><div class="code-number" id="downloader-code">7686858</div><button class="copy-button" id="copy-code" type="button">Copy code</button></div></div>
+</div></section>
+<section id="compatibility"><div class="wrap">
+<div class="section-heading"><div><p class="section-label">05 / Compatibility</p><h2>Check before<br>you install.</h2></div><p>Android TV firmware varies between manufacturers. Check the Android version and release notes before installing; compatibility can vary by device and firmware.</p></div>
+<div class="compat-grid">
+<article class="compat-item"><h3>Existing editions</h3><p>Published EmberHome editions have supported Android 4.4.4 and newer, depending on the specific build and device.</p><span class="tag">Check each release</span></article>
+<article class="compat-item"><h3>Legacy · Android 4.4.4</h3><p>The KitKat-compatible line is being deprecated. Historical builds are preserved for existing devices, but should not be expected to receive new features or ongoing maintenance.</p><span class="tag">Legacy support · limited future updates</span></article>
+<article class="compat-item"><h3>Future development</h3><p>Active development is moving to Android 6.0 (API 23) and newer. Check release notes for the minimum Android version of each build.</p><span class="tag">Android 6.0+ direction</span></article>
+<article class="compat-item"><h3>Keep a way back</h3><p>Do not disable or remove your device's stock launcher as a routine installation step. Keep it available in case you need to switch back.</p><span class="tag">Installation advice</span></article>
+</div></div></section>
+<section id="help"><div class="wrap">
+<div class="section-heading"><div><p class="section-label">06 / Help & documentation</p><h2>Need a hand?</h2></div><p>Guides, troubleshooting and project details live alongside the source. When asking for help, include your device model, Android version and EmberHome version.</p></div>
+<div class="docs-row">
+<a class="doc-link" href="https://github.com/iy367-ux/EmberHome/blob/main/docs/INSTALLATION.md"><span><strong>Installation guide</strong><small>Downloader, ADB and troubleshooting</small></span><span class="arrow">↗</span></a>
+<a class="doc-link" href="https://github.com/iy367-ux/EmberHome/blob/main/docs/BRANCHES.md"><span><strong>Branch guide</strong><small>Understand active and legacy code</small></span><span class="arrow">↗</span></a>
+<a class="doc-link" href="https://github.com/iy367-ux/EmberHome/issues"><span><strong>Known issues & support</strong><small>Browse reports and discussions</small></span><span class="arrow">↗</span></a>
+<a class="doc-link" href="https://github.com/iy367-ux/EmberHome"><span><strong>Source repository</strong><small>Follow development on GitHub</small></span><span class="arrow">↗</span></a>
+</div></div></section>
 </main>
-<footer><div class="wrap footer-row"><div><a class="footer-brand" href="#top"><img src="./assets/emberhome-mark.svg" alt="">EmberHome</a></div><div class="footer-links"><a href="https://github.com/iy367-ux/EmberHome">GitHub</a><a href="https://github.com/iy367-ux/EmberHome/releases">Releases</a><a href="https://github.com/iy367-ux/EmberHome/issues">Support</a></div></div></footer>
+<footer><div class="wrap footer-row"><a class="footer-brand" href="#top"><img src="./assets/emberhome-mark.svg" alt="">EmberHome</a><div class="footer-note">An independent project for the big screen.</div><div class="footer-links"><a href="https://github.com/iy367-ux/EmberHome">GitHub</a><a href="https://github.com/iy367-ux/EmberHome/releases">Releases</a><a href="https://github.com/iy367-ux/EmberHome/issues">Support</a></div></div></footer>
 <script>
 (function(){
  const endpoint="https://api.github.com/repos/iy367-ux/EmberHome/releases?per_page=100";
  const list=document.getElementById("release-list"),status=document.getElementById("release-status");
  const make=(tag,cls,value)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(value!==undefined)el.textContent=value;return el;};
  function version(tag){return String(tag||"").replace(/^v/i,"");}
- function compare(a,b){
-  const x=version(a).match(/^(\d+)\.(\d+)\.(\d+)/),y=version(b).match(/^(\d+)\.(\d+)\.(\d+)/);
-  if(x&&y)return (+y[1]- +x[1])||(+y[2]- +x[2])||(+y[3]- +x[3]);
-  if(x)return -1;if(y)return 1;return String(b).localeCompare(String(a),undefined,{numeric:true});
- }
+ function compare(a,b){const x=version(a).match(/^(\d+)\.(\d+)\.(\d+)/),y=version(b).match(/^(\d+)\.(\d+)\.(\d+)/);if(x&&y)return (+y[1]- +x[1])||(+y[2]- +x[2])||(+y[3]- +x[3]);if(x)return -1;if(y)return 1;return String(b).localeCompare(String(a),undefined,{numeric:true});}
  function makeRow(release,index){
-  const row=make("article","release-row");
-  row.appendChild(make("span","release-index",String(index+1).padStart(2,"0")));
-  const info=make("div","");
-  info.appendChild(make("div","release-title",release.name||("EmberHome "+version(release.tag_name))));
-  const description=(release.body||"").replace(/[#>*_\x60]/g," ").replace(/\s+/g," ").trim();
-  info.appendChild(make("div","release-sub",description.slice(0,180)||(release.prerelease?"Preview build. May contain bugs.":"Official published release.")));
-  row.appendChild(info);
+  const row=make("article","release-row");row.appendChild(make("span","release-index",String(index+1).padStart(2,"0")));
+  const info=make("div","");info.appendChild(make("div","release-title",release.name||("EmberHome "+version(release.tag_name))));
+  const description=(release.body||"").replace(/[#>*_\x60]/g," ").replace(/\s+/g," ").trim();info.appendChild(make("div","release-sub",description.slice(0,180)||(release.prerelease?"Preview build. May contain bugs.":"Official published release.")));row.appendChild(info);
   row.appendChild(make("span","release-type"+(release.prerelease?" beta":""),release.prerelease?"Preview":"Stable"));
-  const apk=(release.assets||[]).filter(asset=>/\.apk$/i.test(asset.name||""));
-  const link=make("a","download-link"+(apk.length?"":" disabled"),apk.length?(apk.length===1?"Download APK":"Download APKs"):"Release details");
-  link.href=apk.length?apk[0].browser_download_url:release.html_url;
-  link.target="_blank";link.rel="noopener noreferrer";
-  if(!apk.length)link.classList.remove("disabled");
-  row.appendChild(link);
-  return row;
+  const apk=(release.assets||[]).filter(asset=>/\.apk$/i.test(asset.name||""));const link=make("a","download-link",apk.length?(apk.length===1?"Download APK":"Download APKs"):"Release details");
+  link.href=apk.length?apk[0].browser_download_url:release.html_url;link.target="_blank";link.rel="noopener noreferrer";row.appendChild(link);return row;
  }
  fetch(endpoint,{headers:{Accept:"application/vnd.github+json"}}).then(response=>{if(!response.ok)throw new Error("Release request failed");return response.json();}).then(releases=>{
-  const published=(releases||[]).filter(item=>!item.draft).sort((a,b)=>compare(a.tag_name,b.tag_name));
-  list.replaceChildren();
-  if(!published.length){list.appendChild(make("div","empty","No public releases are available yet. Check GitHub Releases for updates."));}
+  const published=(releases||[]).filter(item=>!item.draft).sort((a,b)=>compare(a.tag_name,b.tag_name));list.replaceChildren();
+  if(!published.length)list.appendChild(make("div","empty","No public releases are available yet. Check GitHub Releases for updates."));
   else published.forEach((release,index)=>list.appendChild(makeRow(release,index)));
   status.textContent=published.length+" public release"+(published.length===1?"":"s")+" · live from GitHub";
- }).catch(()=>{
-  list.replaceChildren();const empty=make("div","empty","The release service could not be reached. You can still browse the official GitHub releases page.");
-  const link=make("a","","Open GitHub Releases ↗");link.href="https://github.com/iy367-ux/EmberHome/releases";link.style.display="inline-block";link.style.marginTop="9px";empty.appendChild(document.createElement("br"));empty.appendChild(link);list.appendChild(empty);
-  status.textContent="Release list temporarily unavailable.";
- });
- const copy=document.getElementById("copy-code");
- copy.addEventListener("click",function(){
-  const code=document.getElementById("downloader-code").textContent;
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(()=>{copy.textContent="Copied";setTimeout(()=>copy.textContent="Copy code",1600);}).catch(()=>{copy.textContent="7686858";});}
-  else{copy.textContent=code;}
- });
+ }).catch(()=>{list.replaceChildren();const empty=make("div","empty","The release service could not be reached. You can still browse the official GitHub releases page.");const link=make("a","","Open GitHub Releases ↗");link.href="https://github.com/iy367-ux/EmberHome/releases";link.style.display="inline-block";link.style.marginTop="9px";empty.appendChild(document.createElement("br"));empty.appendChild(link);list.appendChild(empty);status.textContent="Release list temporarily unavailable.";});
+ const copy=document.getElementById("copy-code");copy.addEventListener("click",function(){const code=document.getElementById("downloader-code").textContent;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(()=>{copy.textContent="Copied";setTimeout(()=>copy.textContent="Copy code",1600);}).catch(()=>{copy.textContent=code;});}else{copy.textContent=code;}});
 })();
 </script>
-</body>
-</html>
+</body></html>
